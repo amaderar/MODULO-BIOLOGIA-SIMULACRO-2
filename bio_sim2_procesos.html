@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biología – Simulacro 2: Procesos Celulares y División</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--pri:#2d7d46;--pri-dark:#1b5e2f;--pri-light:#e8f5ec;--acc:#f4a228;--txt:#1a2a1a;--sub:#556655;--bg:#f0faf4;--card:#fff;--border:#c8e6d0;--wrong:#e74c3c;--right:#27ae60;--radius:14px;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding:12px 14px 50px}
+.logo-bar{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--pri-dark),var(--pri));border-radius:var(--radius);padding:13px 18px;margin-bottom:16px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.logo-bar h1{font-size:1.05rem;font-weight:800;color:#fff;line-height:1.25}
+.logo-bar p{font-size:.76rem;color:rgba(255,255,255,.75);margin-top:2px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:0 4px 20px rgba(0,0,0,.08);border:1.5px solid var(--border);padding:22px 20px;margin-bottom:14px;animation:fadeIn .35s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.screen{display:none}.screen.active{display:block}
+.home-title{font-size:1.35rem;font-weight:800;margin-bottom:6px}
+.home-sub{font-size:.88rem;color:var(--sub);margin-bottom:18px;line-height:1.6}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.info-chip{background:var(--pri-light);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;text-align:center}
+.ic-val{font-size:1.3rem;font-weight:800;color:var(--pri)}.ic-lbl{font-size:.74rem;color:var(--sub);margin-top:2px}
+.instructions{background:var(--pri-light);border-radius:10px;border-left:4px solid var(--pri);padding:13px 15px;margin-bottom:18px;font-size:.87rem;line-height:1.7}
+.instructions h3{font-weight:700;margin-bottom:5px;color:var(--pri-dark)}
+.btn-start{width:100%;padding:15px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);transition:transform .15s,box-shadow .15s}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.exam-header{background:linear-gradient(135deg,var(--pri-dark),var(--pri));border-radius:var(--radius) var(--radius) 0 0;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;color:#fff}
+.exam-title-block h2{font-size:.93rem;font-weight:800}.exam-title-block p{font-size:.73rem;opacity:.8;margin-top:2px}
+.timer-box{font-family:'Courier New',monospace;font-size:1.25rem;font-weight:800;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:8px;letter-spacing:1px;color:#fff;border:2px solid rgba(255,255,255,.3);transition:all .3s;min-width:72px;text-align:center}
+.timer-box.warn{background:rgba(255,160,0,.35);border-color:#ffcc00;animation:pulse 1s infinite}
+.timer-box.danger{background:rgba(231,76,60,.45);border-color:#e74c3c;animation:pulse .5s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.progress-wrap{background:#e8e8e8;overflow:hidden;border-left:1.5px solid var(--border);border-right:1.5px solid var(--border)}
+.progress-bar{height:5px;background:linear-gradient(90deg,var(--pri),var(--acc));transition:width .4s ease;width:0%}
+.exam-body{padding:16px 18px 12px;border:1.5px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius);background:#fff;margin-bottom:12px}
+.q-info{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.q-badge{background:var(--pri);color:#fff;font-family:monospace;font-size:.76rem;font-weight:700;padding:3px 12px;border-radius:20px}
+.q-tag{background:var(--pri-light);color:var(--pri-dark);font-size:.73rem;font-weight:700;padding:3px 9px;border-radius:20px;border:1.5px solid var(--border)}
+.q-text{font-size:.96rem;font-weight:700;line-height:1.55;margin-bottom:14px}
+.q-img{width:100%;max-width:360px;display:block;margin:0 auto 13px;border-radius:10px;border:1.5px solid var(--border)}
+.opts{display:grid;gap:8px}
+.opt-btn{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border:2px solid var(--border);border-radius:10px;cursor:pointer;transition:all .2s;background:#fff;text-align:left;width:100%;font-family:inherit;font-size:.92rem;line-height:1.4}
+.opt-btn:hover{border-color:var(--pri);background:var(--pri-light);transform:translateX(3px)}
+.opt-btn.sel{border-color:var(--pri);background:var(--pri-light)}
+.opt-letter{background:var(--pri-light);color:var(--pri);font-family:monospace;font-weight:700;font-size:.78rem;min-width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.opt-btn.sel .opt-letter{background:var(--pri);color:#fff}
+.match-note{font-size:.82rem;color:var(--sub);margin-bottom:9px;font-style:italic}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-bottom:9px}
+.match-col-h{font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:var(--sub);margin-bottom:6px;font-weight:700}
+.match-item{background:var(--pri-light);border:2px solid var(--border);border-radius:8px;padding:8px 10px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;margin-bottom:6px}
+.match-item:hover{border-color:var(--pri)}.match-item.sel{border-color:var(--pri);background:var(--pri);color:#fff}
+.match-item.matched{border-color:var(--right);background:#eafaf1;cursor:default;color:#1a5c32;pointer-events:none}
+.match-verify-btn{background:var(--pri);color:#fff;border:none;padding:8px 18px;border-radius:8px;font-family:inherit;font-size:.87rem;font-weight:700;cursor:pointer;margin-top:2px}
+.match-status{font-size:.81rem;margin-top:7px;padding:6px 10px;border-radius:7px;display:none}
+.match-status.ok{background:#eafaf1;color:#1a5c32;border-left:3px solid var(--right)}.match-status.err{background:#fef0ee;color:#7b1a1a;border-left:3px solid var(--wrong)}
+.fill-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:7px}
+.fill-input{border:2px solid var(--border);border-radius:8px;padding:9px 12px;font-family:inherit;font-size:.94rem;width:200px;transition:border .2s}
+.fill-input:focus{outline:none;border-color:var(--pri)}
+.fill-verify-btn{background:var(--acc);color:#fff;border:none;padding:9px 16px;border-radius:8px;font-family:inherit;font-size:.87rem;font-weight:700;cursor:pointer}
+.fill-status{font-size:.81rem;margin-top:7px;padding:6px 10px;border-radius:7px;display:none}
+.fill-status.ok{background:#eafaf1;color:#1a5c32;border-left:3px solid var(--right)}.fill-status.err{background:#fef0ee;color:#7b1a1a;border-left:3px solid var(--wrong)}
+.exam-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.nav-arr{background:var(--pri-light);color:var(--pri);border:2px solid var(--border);border-radius:8px;padding:9px 16px;font-size:.87rem;font-weight:700;cursor:pointer;transition:all .2s}
+.nav-arr:hover:not(:disabled){border-color:var(--pri);background:var(--pri);color:#fff}.nav-arr:disabled{opacity:.38;cursor:default}
+.btn-submit{background:linear-gradient(135deg,#e74c3c,#c0392b);color:#fff;border:none;padding:9px 18px;border-radius:9px;font-family:inherit;font-size:.87rem;font-weight:700;cursor:pointer;transition:transform .15s}
+.btn-submit:hover{transform:translateY(-1px)}
+.nav-section{background:var(--pri-light);border:1.5px solid var(--border);border-radius:var(--radius);padding:12px 16px;margin-bottom:12px}
+.nav-section h4{font-size:.79rem;text-transform:uppercase;letter-spacing:.5px;color:var(--sub);margin-bottom:9px}
+.nav-grid{display:flex;flex-wrap:wrap;gap:5px}
+.nav-btn{width:32px;height:32px;border-radius:7px;border:2px solid var(--border);background:#fff;color:var(--txt);font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:monospace}
+.nav-btn:hover{border-color:var(--pri);background:var(--pri-light)}.nav-btn.answered{background:var(--pri);color:#fff;border-color:var(--pri)}.nav-btn.current{background:var(--acc);color:#fff;border-color:var(--acc)}
+.score-ring-wrap{text-align:center;margin:8px 0 16px}
+.score-ring{width:100px;height:100px;border-radius:50%;background:conic-gradient(var(--pri) 0% var(--pct,0%),#e0e0e0 var(--pct,0%) 100%);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;box-shadow:0 0 0 7px var(--pri-light)}
+.score-ring-inner{width:70px;height:70px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.score-num{font-size:1.4rem;font-weight:800;color:var(--pri)}.score-den{font-size:.7rem;color:var(--sub)}
+.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+.sc-box{background:var(--pri-light);border:1.5px solid var(--border);border-radius:10px;padding:10px 4px;text-align:center}
+.sc-val{font-size:1.05rem;font-weight:800;color:var(--pri)}.sc-lbl{font-size:.7rem;color:var(--sub);margin-top:2px}
+.result-msg{background:var(--pri-light);border-left:4px solid var(--pri);border-radius:0 10px 10px 0;padding:12px 14px;margin:10px 0;font-size:.88rem;line-height:1.6}
+.btn-home{width:100%;padding:13px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;font-size:.96rem;font-weight:700;cursor:pointer;margin-top:12px}
+.rev-item{border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:9px}
+.rev-head{padding:9px 13px;display:flex;align-items:center;gap:7px;font-size:.8rem;background:#f8f9fa}
+.rev-head.correct{background:#eafaf1;border-left:4px solid var(--right)}.rev-head.wrong{background:#fef0ee;border-left:4px solid var(--wrong)}.rev-head.skipped{background:#f0f0f0;border-left:4px solid #999}
+.rev-icon{font-size:.95rem}.rev-num{font-size:.7rem;color:#aaa;font-family:monospace}
+.rev-q{font-size:.85rem;line-height:1.55;margin:7px 13px 4px;font-weight:600}
+.rev-ans{font-size:.79rem;padding:0 13px 4px;color:var(--sub)}
+.rev-exp{font-size:.79rem;color:#2c3e50;margin:4px 13px 9px;border-top:1px solid #eee;padding-top:5px;line-height:1.6;font-style:italic}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:14px;padding:26px 22px;max-width:360px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,.18)}
+.modal h3{font-size:1.1rem;margin-bottom:8px}.modal p{font-size:.87rem;color:var(--sub);margin-bottom:18px;line-height:1.6}
+.modal-btns{display:flex;gap:10px}.modal-btns button{flex:1;padding:11px;border-radius:9px;border:none;font-size:.9rem;font-weight:700;cursor:pointer}
+.btn-cancel-m{background:#eef0f3;color:var(--txt)}.btn-confirm-m{background:#e74c3c;color:#fff}
+.timeout-icon{font-size:2.8rem;text-align:center;margin:10px 0}
+.timeout-msg{text-align:center;color:var(--sub);font-size:.91rem;line-height:1.7;margin:10px 0 18px}
+@media(max-width:480px){body{padding:8px 8px 40px}.score-grid{grid-template-columns:repeat(2,1fr)}.timer-box{font-size:1.1rem;padding:5px 9px}}
+</style>
+</head>
+<body>
+
+<div class="logo-bar">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="52" height="52"><circle cx="60" cy="60" r="58" fill="#1b5e2f" stroke="#fff" stroke-width="2"/><circle cx="60" cy="60" r="48" fill="none" stroke="#f4a228" stroke-width="1.5" stroke-dasharray="4,3"/><rect x="30" y="44" width="25" height="32" rx="2" fill="#fff" opacity=".9"/><rect x="55" y="44" width="25" height="32" rx="2" fill="#e8f5ec" opacity=".9"/><line x1="55" y1="44" x2="55" y2="76" stroke="#f4a228" stroke-width="1.5"/><line x1="35" y1="51" x2="51" y2="51" stroke="#2d7d46" stroke-width="1" opacity=".6"/><line x1="35" y1="56" x2="51" y2="56" stroke="#2d7d46" stroke-width="1" opacity=".6"/><line x1="35" y1="61" x2="51" y2="61" stroke="#2d7d46" stroke-width="1" opacity=".6"/><line x1="35" y1="66" x2="51" y2="66" stroke="#2d7d46" stroke-width="1" opacity=".6"/><line x1="59" y1="51" x2="75" y2="51" stroke="#1b5e2f" stroke-width="1" opacity=".6"/><line x1="59" y1="56" x2="75" y2="56" stroke="#1b5e2f" stroke-width="1" opacity=".6"/><line x1="59" y1="61" x2="75" y2="61" stroke="#1b5e2f" stroke-width="1" opacity=".6"/><line x1="59" y1="66" x2="75" y2="66" stroke="#1b5e2f" stroke-width="1" opacity=".6"/><text x="60" y="92" text-anchor="middle" font-family="Arial" font-weight="700" font-size="5.5" fill="#fff">ASESORÍAS ACADÉMICAS</text><text x="60" y="100" text-anchor="middle" font-family="Arial" font-weight="700" font-size="6" fill="#f4a228">IZAMAL</text></svg>
+  <div>
+    <h1>Asesorías Académicas Izamal</h1>
+    <p>Biología EXANI-II &nbsp;·&nbsp; Simulacro 2 de 6</p>
+  </div>
+</div>
+
+<!-- INICIO -->
+<div class="screen active card" id="screen-start">
+  <div class="home-title">Simulacro 2 — Procesos Celulares y División</div>
+  <p class="home-sub">Transcripción · Traducción · Mitosis · Meiosis · Respiración celular</p>
+  <div class="info-grid">
+    <div class="info-chip"><div class="ic-val">24</div><div class="ic-lbl">Preguntas</div></div>
+    <div class="info-chip"><div class="ic-val">40 min</div><div class="ic-lbl">Tiempo límite</div></div>
+    <div class="info-chip"><div class="ic-val">3 tipos</div><div class="ic-lbl">Opción múltiple, asociación, completamiento</div></div>
+    <div class="info-chip"><div class="ic-val">Revisión</div><div class="ic-lbl">Al finalizar con explicación</div></div>
+  </div>
+  <div class="instructions">
+    <h3>📋 Instrucciones</h3>
+    <ul style="padding-left:18px;margin-top:4px">
+      <li>Tienes <strong>40 minutos</strong> para responder las 24 preguntas.</li>
+      <li>Navega libremente con los botones ◀ ▶ o el mapa de preguntas.</li>
+      <li><strong>Asociación:</strong> selecciona un elemento de cada columna y presiona "Verificar par".</li>
+      <li><strong>Completamiento:</strong> escribe tu respuesta y presiona "Verificar".</li>
+      <li>Presiona <strong>Entregar</strong> para ver tu calificación y la revisión detallada.</li>
+      <li>Si se acaba el tiempo, el simulacro se entrega automáticamente.</li>
+    </ul>
+  </div>
+  <button class="btn-start" onclick="startExam()">▶ &nbsp;Iniciar Simulacro</button>
+</div>
+
+<!-- EXAMEN -->
+<div class="screen" id="screen-exam">
+  <div class="exam-header">
+    <div class="exam-title-block">
+      <h2>Procesos Celulares y División</h2>
+      <p id="q-counter">Pregunta 1 de 24</p>
+    </div>
+    <div id="timer-box" class="timer-box">40:00</div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+  <div class="exam-body">
+    <div class="q-info">
+      <span class="q-badge" id="q-badge">Q1</span>
+      <span class="q-tag" id="q-tag-type">Opción múltiple</span>
+    </div>
+    <div class="q-text" id="q-text"></div>
+    <div id="q-img-wrap" style="display:none"><img class="q-img" id="q-img" alt="Imagen de apoyo"></div>
+    <div id="answer-area"></div>
+  </div>
+  <div class="exam-nav">
+    <button class="nav-arr" id="btn-prev" onclick="prevQ()">◀ Anterior</button>
+    <button class="btn-submit" onclick="openModal()">Entregar 🏁</button>
+    <button class="nav-arr" id="btn-next" onclick="nextQ()">Siguiente ▶</button>
+  </div>
+  <div class="nav-section">
+    <h4>Mapa de preguntas — <span style="color:var(--pri)">■ respondida</span> &nbsp;<span style="color:var(--acc)">■ actual</span></h4>
+    <div class="nav-grid" id="nav-grid"></div>
+  </div>
+</div>
+
+<!-- RESULTADOS -->
+<div class="screen" id="screen-results">
+  <div class="card">
+    <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:12px">📊 Resultado del Simulacro 2</h2>
+    <div class="score-ring-wrap">
+      <div class="score-ring" id="score-ring">
+        <div class="score-ring-inner">
+          <span class="score-num" id="res-score">0</span>
+          <span class="score-den" id="res-denom">/24</span>
+        </div>
+      </div>
+    </div>
+    <div class="score-grid">
+      <div class="sc-box"><div class="sc-val" id="res-correct" style="color:var(--right)">0</div><div class="sc-lbl">Correctas</div></div>
+      <div class="sc-box"><div class="sc-val" id="res-wrong" style="color:var(--wrong)">0</div><div class="sc-lbl">Incorrectas</div></div>
+      <div class="sc-box"><div class="sc-val" id="res-skipped" style="color:#999">0</div><div class="sc-lbl">Omitidas</div></div>
+      <div class="sc-box"><div class="sc-val" id="res-time">0:00</div><div class="sc-lbl">Tiempo usado</div></div>
+    </div>
+    <div class="result-msg" id="result-msg"></div>
+    <button class="btn-home" onclick="goHome()">🔄 Volver al inicio</button>
+  </div>
+  <div class="card">
+    <h3 style="font-size:1rem;font-weight:800;margin-bottom:12px">🔍 Revisión detallada</h3>
+    <div id="review-list"></div>
+  </div>
+</div>
+
+<!-- TIEMPO AGOTADO -->
+<div class="screen" id="screen-timeout">
+  <div class="card" style="text-align:center">
+    <div class="timeout-icon">⏰</div>
+    <h2 style="font-size:1.2rem;margin-bottom:10px">¡Tiempo agotado!</h2>
+    <div class="timeout-msg" id="timeout-msg"></div>
+    <button class="btn-home" onclick="goHome()">Ver resultado</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <h3>¿Entregar simulacro?</h3>
+    <p id="modal-msg">Al entregar verás tu calificación y la revisión detallada.</p>
+    <div class="modal-btns">
+      <button class="btn-cancel-m" onclick="closeModal()">Cancelar</button>
+      <button class="btn-confirm-m" onclick="confirmSubmit()">Entregar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const EXAM_MINUTES=40;
+const QUESTIONS = [
+  {"type": "multiple", "text": "¿Cuál es el proceso por el que la información del ADN se copia a ARN mensajero?", "opts": ["Traducción", "Transcripción", "Replicación", "Transducción"], "correct": 1, "exp": "La transcripción ocurre en el núcleo: la ARN polimerasa lee el ADN y sintetiza una molécula de ARNm complementaria. La traducción convierte ese ARNm en proteína; la replicación copia el ADN.", "tag": "Opción múltiple"},
+  {"type": "multiple", "text": "¿En qué organelo ocurre la traducción del ARNm en proteína?", "opts": ["Núcleo", "Mitocondria", "Ribosoma", "Aparato de Golgi"], "correct": 2, "exp": "Los ribosomas leen el ARNm y, con ayuda del ARNt, ensamblan los aminoácidos en el orden correcto para formar la proteína.", "tag": "Opción múltiple"},
+  {"type": "match", "text": "Asocia cada tipo de ARN con su función principal.", "pairs": [["ARN mensajero (ARNm)", "Lleva la información genética del núcleo al ribosoma"], ["ARN de transferencia (ARNt)", "Transporta aminoácidos al ribosoma"], ["ARN ribosómico (ARNr)", "Componente estructural del ribosoma"]], "exp": "ARNm → lleva información del núcleo al ribosoma; ARNt → transporta aminoácidos; ARNr → forma parte de la estructura del ribosoma.", "tag": "Asociación"},
+  {"type": "multiple", "text": "¿Cuál es el resultado de la mitosis?", "opts": ["Dos células hijas genéticamente idénticas a la célula madre, diploides (2n)", "Cuatro células hijas haploides", "Una célula hija idéntica y una célula más pequeña", "Células con el doble de cromosomas"], "correct": 0, "exp": "La mitosis produce dos células diploides idénticas a la célula madre. Es el tipo de división para crecimiento, reparación y reproducción asexual.", "tag": "Opción múltiple"},
+  {"type": "multiple", "text": "¿En qué fase del ciclo celular se replica el ADN antes de la división?", "opts": ["Profase", "Interfase (fase S)", "Metafase", "Telofase"], "correct": 1, "exp": "La replicación del ADN ocurre durante la fase S de la interfase (S = síntesis), antes de que comience la división celular propiamente dicha.", "tag": "Opción múltiple"},
+  
+  
+{
+    "type": "multiple",
+    "text": "¿Cuál es la función principal de las <strong>mitocondrias</strong> en las células eucariontes?",
+    "opts": [
+      "Sintetizar lípidos de membrana y hormonas esteroideas",
+      "Llevar a cabo la fotosíntesis para producir glucosa",
+      "Realizar la respiración celular aeróbica para la producción de ATP",
+      "Degradar los desechos celulares mediante enzimas hidrolíticas"
+    ],
+    "correct": 2,
+    "exp": "Las mitocondrias son los centros energéticos de la célula eucarionte, donde se genera la mayor parte del ATP celular a través del ciclo de Krebs y la cadena de transporte de electrones.",
+    "tag": "Opción múltiple"
+  },
+  {
+    "type": "multiple",
+    "text": "En el metabolismo celular, los procesos en los cuales se <strong>degradan moléculas complejas en sustancias más simples</strong> con la consecuente liberación de energía química se clasifican como:",
+    "opts": [
+      "Anabólicos",
+      "Sintéticos",
+      "Endergónicos",
+      "Catabólicos"
+    ],
+    "correct": 3,
+    "exp": "El catabolismo incluye las vías metabólicas de degradación (como la glucólisis) que rompen enlaces químicos para liberar energía utilizable por la célula.",
+    "tag": "Opción múltiple"
+  },
+  {
+    "type": "multiple",
+    "text": "¿En qué región de la célula se lleva a cabo la <strong>glucólisis</strong> (la vía inicial de la degradación de la glucosa)?",
+    "opts": [
+      "En la matriz mitocondrial",
+      "En las crestas de la mitocondria",
+      "En el citoplasma (citosol)",
+      "En el estroma del cloroplasto"
+    ],
+    "correct": 2,
+    "exp": "La glucólisis es una vía anaeróbica que ocurre exclusivamente en el citoplasma de la célula, descomponiendo la glucosa en dos moléculas de piruvato.",
+    "tag": "Opción múltiple"
+  },
+  {
+    "type": "multiple",
+    "text": "Durante la etapa fotodependiente (fase luminosa) de la <strong>fotosíntesis</strong>, ¿cuál es el objetivo de la fotólisis del agua?",
+    "opts": [
+      "Fijar el dióxido de carbono ambiental para producir azúcares",
+      "Proporcionar electrones y protones para reponer los cloroplastos y liberar oxígeno elemental",
+      "Consumir moléculas de ATP acumuladas en el estroma",
+      "Sintetizar glucosa directamente a partir de fotones"
+    ],
+    "correct": 1,
+    "exp": "La ruptura de la molécula de agua por la energía lumínica libera electrones para la cadena de transporte, protones para formar NADPH y oxígeno gaseoso ($O_2$) como subproducto elemental.",
+    "tag": "Opción múltiple"
+  },  
+  
+{
+    "type": "multiple",
+    "text": "En las células procariontes, ¿qué nombre recibe la estructura compuesta por ADN circular que se encuentra libre y dispersa en una región del citoplasma, <strong>sin estar rodeada por una membrana</strong>?",
+    "opts": [
+      "Nucléolo",
+      "Cápsula",
+      "Núcleo celular",
+      "Nucleoide"
+    ],
+    "correct": 3,
+    "exp": "Al carecer de un núcleo verdadero delimitado por una envoltura nuclear, el material genético de los procariontes se agrupa en una región citoplasmática irregular llamada nucleoide.",
+    "tag": "Opción múltiple"
+  },  
+  
+  
+  {"type": "multiple", "text": "Ordena correctamente las fases de la mitosis.", "opts": ["Profase → Metafase → Anafase → Telofase", "Metafase → Profase → Telofase → Anafase", "Anafase → Profase → Metafase → Telofase", "Profase → Anafase → Metafase → Telofase"], "correct": 0, "exp": "El orden es P-M-A-T: Profase (condensación cromosómica) → Metafase (alineación en ecuador) → Anafase (separación hacia polos) → Telofase (formación de núcleos hijos).", "tag": "Opción múltiple"},
+  {"type": "multiple", "text": "¿Para qué sirve principalmente la meiosis en los organismos de reproducción sexual?", "opts": ["Para regenerar tejidos dañados", "Para producir gametos (óvulos y espermatozoides) con la mitad del número cromosómico", "Para duplicar el número de células somáticas", "Para reparar el ADN dañado"], "correct": 1, "exp": "La meiosis reduce el número cromosómico a la mitad para producir gametos haploides. Al unirse dos gametos en la fecundación, se restaura el número diploide característico de la especie.", "tag": "Opción múltiple"},
+  {"type": "fill", "text": "La glucólisis es la primera etapa de la respiración celular y ocurre en el _____.", "accepts": ["citoplasma", "citosol"], "exp": "La glucólisis ocurre en el citoplasma (citosol), sin necesitar oxígeno. Convierte una molécula de glucosa en 2 piruvatos, generando una ganancia neta de 2 ATP y 2 NADH.", "tag": "Completamiento"},
+  {"type": "match", "text": "Asocia cada etapa de la respiración aeróbica con su ubicación celular.", "pairs": [["Glucólisis", "Citoplasma (citosol)"], ["Ciclo de Krebs", "Matriz mitocondrial"], ["Cadena de transporte de electrones", "Membrana interna de la mitocondria"]], "exp": "Glucólisis → citoplasma; Ciclo de Krebs → matriz mitocondrial; Cadena de transporte de electrones → membrana interna de la mitocondria (donde se genera la mayor parte del ATP).", "tag": "Asociación"},
+  {"type": "multiple", "text": "¿Cuál es la diferencia entre fermentación y respiración aeróbica?", "opts": ["La fermentación no requiere oxígeno y produce poco ATP; la respiración aeróbica usa oxígeno y produce mucho más ATP", "La fermentación produce más ATP que la respiración aeróbica", "Ambas requieren oxígeno pero producen diferentes productos", "La respiración aeróbica ocurre sin oxígeno"], "correct": 0, "exp": "La fermentación es anaeróbica y produce solo ~2 ATP por glucosa (con productos como etanol o lactato). La respiración aeróbica produce ~36-38 ATP por glucosa usando O₂.", "tag": "Opción múltiple"},
+  {"type": "multiple", "text": "¿Cuál es la función de la clorofila en la fotosíntesis?", "opts": ["Absorber la energía luminosa (principalmente luz roja y azul) para iniciar las reacciones fotosintéticas", "Fijar el CO₂ en el ciclo de Calvin", "Producir ATP en la cadena de transporte de electrones", "Transportar oxígeno dentro del cloroplasto"], "correct": 0, "exp": "La clorofila es el pigmento fotosintético principal. Absorbe principalmente luz roja y azul (refleja la verde) y usa esa energía para excitar electrones al inicio de las reacciones luminosas.", "tag": "Opción múltiple"},
+  
+  {"type": "fill", "text": "La citocinesis es la división del _____ que ocurre al final de la mitosis.", "accepts": ["citoplasma", "citosol"], "exp": "La citocinesis divide el citoplasma, completando la separación de las dos células hijas.", "tag": "Completamiento"},
+  {"type": "multiple", "text": "¿Cuál es el papel del crossing-over (entrecruzamiento) en la meiosis?", "opts": ["Duplicar los cromosomas antes de la división", "Aumentar la variabilidad genética al intercambiar segmentos entre cromosomas homólogos", "Separar las cromátidas hermanas en la anafase II", "Reducir el número de cromosomas a la mitad"], "correct": 1, "exp": "El crossing-over ocurre en la profase I de la meiosis y consiste en el intercambio recíproco de segmentos entre cromosomas homólogos, generando nuevas combinaciones de alelos.", "tag": "Opción múltiple"},
+  {"type": "multiple", "text": "¿Cuál es la diferencia entre una célula haploide y una diploide?", "opts": ["La haploide tiene un juego de cromosomas (n); la diploide tiene dos juegos (2n)", "La diploide tiene un juego de cromosomas; la haploide tiene dos", "La haploide tiene el doble de ADN que la diploide", "Son términos sinónimos"], "correct": 0, "exp": "Haploide (n): un juego de cromosomas (ej. gametos humanos: 23 cromosomas). Diploide (2n): dos juegos (ej. células somáticas humanas: 46 cromosomas).", "tag": "Opción múltiple"},
+  {"type": "multiple", "text": "¿En qué se diferencian los productos de la mitosis y la meiosis respecto a la célula madre?", "opts": ["Mitosis: células diferentes; Meiosis: células idénticas a la madre", "Ambas producen células idénticas a la célula madre", "Mitosis: células idénticas (2n); Meiosis: células con variabilidad genética y la mitad de cromosomas (n)", "Ambas producen 4 células con la mitad de cromosomas"], "correct": 2, "exp": "La mitosis conserva la dotación cromosómica y produce células idénticas; la meiosis reduce el número a la mitad y genera variabilidad genética gracias al crossing-over.", "tag": "Opción múltiple"},
+  {"type": "multiple", "text": "¿Cuál es la función del centrosoma durante la división celular?", "opts": ["Sintetizar nuevos cromosomas para las células hijas", "Organizar el huso mitótico que separa los cromosomas hacia los polos", "Producir ATP para la división celular", "Replicar el ADN antes de la división"], "correct": 1, "exp": "El centrosoma organiza los microtúbulos del huso acromático que separan las cromátidas hermanas durante la anafase.", "tag": "Opción múltiple"},
+{
+    "type": "multiple",
+    "text": "¿Cuál es el organelo celular cuya función es la producción de energía en forma de ATP a partir de la destrucción de glucosa?",
+    "opts": [
+      "Núcleo",
+      "Ribosoma",
+      "Mitocondria"
+    ],
+    "correct": 2,
+    "exp": "Las mitocondrias son las centrales energéticas de la célula eucariota, donde ocurre el ciclo de Krebs y la cadena de transporte de electrones para sintetizar ATP.",
+    "tag": "Opción múltiple"  },
+ {"type": "match", "text": "Asocia cada tipo de división con su función biológica principal.", "pairs": [["Mitosis", "Crecimiento y reparación de tejidos en eucariotas"], ["Meiosis", "Producción de gametos para reproducción sexual"], ["Fisión binaria", "Reproducción asexual de procariotas"]], "exp": "Mitosis → crecimiento/reparación; Meiosis → gametos para reproducción sexual; Fisión binaria → reproducción de bacterias (procariotas).", "tag": "Asociación"},
+  {"type": "multiple", "text": "¿Cuál es el número de cromosomas en las células somáticas humanas?", "opts": ["23 cromosomas", "46 cromosomas", "48 cromosomas", "92 cromosomas"], "correct": 1, "exp": "Los humanos son diploides (2n = 46): 23 pares de cromosomas homólogos (22 pares de autosomas + 1 par sexual). Los gametos tienen 23 (n = 23).", "tag": "Opción múltiple"},
+];
+
+function showScreen(id){['screen-start','screen-exam','screen-results','screen-timeout'].forEach(s=>{const el=document.getElementById(s);if(el){el.style.display='none';el.classList.remove('active');}});const t=document.getElementById(id);if(t){t.style.display='block';t.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}}
+function fmtTime(sec){const m=String(Math.floor(sec/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');return m+':'+s;}
+
+const STATE={qIdx:0,answers:{},matchSel:{},fillDone:{},timerSec:0,timerID:null,startTime:null};
+
+function startTimer(){STATE.timerSec=EXAM_MINUTES*60;renderTimer();STATE.timerID=setInterval(()=>{STATE.timerSec--;renderTimer();if(STATE.timerSec<=0){clearInterval(STATE.timerID);timeOut();}},1000);}
+function renderTimer(){const tb=document.getElementById('timer-box');if(!tb)return;tb.textContent=fmtTime(STATE.timerSec);tb.className='timer-box';if(STATE.timerSec<=60)tb.classList.add('danger');else if(STATE.timerSec<=180)tb.classList.add('warn');}
+function timeOut(){QUESTIONS.forEach((_,i)=>{if(STATE.answers[i]===undefined)STATE.answers[i]=null;});showResults();showScreen('screen-results');const tm=document.getElementById('timeout-msg');if(tm)tm.innerHTML='Se acabó el tiempo. Las preguntas sin responder se contaron como incorrectas.';}
+
+function startExam(){STATE.qIdx=0;STATE.answers={};STATE.matchSel={};STATE.fillDone={};STATE.startTime=Date.now();showScreen('screen-exam');startTimer();renderQuestion();buildNavGrid();}
+
+function renderQuestion(){
+  const q=QUESTIONS[STATE.qIdx];
+  const ctr=document.getElementById('q-counter');if(ctr)ctr.textContent=`Pregunta ${STATE.qIdx+1} de ${QUESTIONS.length}`;
+  const badge=document.getElementById('q-badge');if(badge)badge.textContent=`Q${STATE.qIdx+1}`;
+  const tag=document.getElementById('q-tag-type');if(tag)tag.textContent=q.tag||'Opción múltiple';
+  const qtxt=document.getElementById('q-text');if(qtxt)qtxt.innerHTML=q.text;
+  const iw=document.getElementById('q-img-wrap'),qi=document.getElementById('q-img');
+  if(iw&&qi){if(q.img){iw.style.display='block';qi.src=q.img;}else iw.style.display='none';}
+  document.getElementById('answer-area').innerHTML='';
+  if(q.type==='multiple')renderMultiple(q);
+  else if(q.type==='match')renderMatch(q);
+  else if(q.type==='fill')renderFill(q);
+  const pct=Math.round(Object.keys(STATE.answers).length/QUESTIONS.length*100);
+  const pb=document.getElementById('progress-bar');if(pb)pb.style.width=pct+'%';
+  document.getElementById('btn-prev').disabled=(STATE.qIdx===0);
+  document.getElementById('btn-next').disabled=(STATE.qIdx===QUESTIONS.length-1);
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>{b.classList.toggle('current',i===STATE.qIdx);b.classList.toggle('answered',STATE.answers[i]!==undefined&&i!==STATE.qIdx);});
+}
+
+function renderMultiple(q){
+  const aa=document.getElementById('answer-area');
+  const div=document.createElement('div');div.className='opts';
+  q.opts.forEach((opt,i)=>{
+    const letter=['A','B','C','D'][i];
+    const btn=document.createElement('button');
+    btn.className='opt-btn'+(STATE.answers[STATE.qIdx]===i?' sel':'');
+    btn.innerHTML=`<span class="opt-letter">${letter}</span><span>${opt}</span>`;
+    btn.onclick=()=>{STATE.answers[STATE.qIdx]=i;document.querySelectorAll('#answer-area .opt-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');updateNav();};
+    div.appendChild(btn);
+  });
+  aa.appendChild(div);
+}
+
+function renderMatch(q){
+  const aa=document.getElementById('answer-area');
+  if(!STATE.matchSel[STATE.qIdx])STATE.matchSel[STATE.qIdx]={L:null,R:null,done:[],ro:null};
+  const ms=STATE.matchSel[STATE.qIdx];
+  if(!ms.ro){const arr=q.pairs.map((_,i)=>i);for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}ms.ro=arr;}
+  const note=document.createElement('p');note.className='match-note';note.textContent='Selecciona un elemento de cada columna y presiona "Verificar par".';aa.appendChild(note);
+  const grid=document.createElement('div');grid.className='match-grid';
+  const lc=document.createElement('div'),rc=document.createElement('div');
+  const lh=document.createElement('div');lh.className='match-col-h';lh.textContent='Concepto';lc.appendChild(lh);
+  const rh=document.createElement('div');rh.className='match-col-h';rh.textContent='Definición';rc.appendChild(rh);
+  q.pairs.forEach((pair,pi)=>{
+    const isDoneL=ms.done.some(d=>d[0]===pi);
+    const li=document.createElement('div');li.className='match-item'+(isDoneL?' matched':(ms.L===pi?' sel':''));
+    li.textContent=pair[0];
+    if(!isDoneL)li.onclick=()=>{ms.L=pi;lc.querySelectorAll('.match-item:not(.matched)').forEach(el=>el.classList.remove('sel'));li.classList.add('sel');};
+    lc.appendChild(li);
+  });
+  ms.ro.forEach(ri=>{
+    const isDoneR=ms.done.some(d=>d[1]===ri);
+    const ri_item=document.createElement('div');ri_item.className='match-item'+(isDoneR?' matched':(ms.R===ri?' sel':''));
+    ri_item.textContent=q.pairs[ri][1];
+    if(!isDoneR)ri_item.onclick=()=>{ms.R=ri;rc.querySelectorAll('.match-item:not(.matched)').forEach(el=>el.classList.remove('sel'));ri_item.classList.add('sel');};
+    rc.appendChild(ri_item);
+  });
+  grid.appendChild(lc);grid.appendChild(rc);aa.appendChild(grid);
+  const vBtn=document.createElement('button');vBtn.className='match-verify-btn';vBtn.textContent='✔ Verificar par';
+  const status=document.createElement('div');status.className='match-status';
+  vBtn.onclick=()=>{
+    if(ms.L===null||ms.R===null){status.className='match-status err';status.style.display='block';status.textContent='Selecciona un elemento de cada columna primero.';return;}
+    if(ms.L===ms.R){
+      ms.done.push([ms.L,ms.R]);ms.L=null;ms.R=null;
+      status.className='match-status ok';status.style.display='block';
+      status.textContent=`Par correcto ✔ (${ms.done.length}/${q.pairs.length} completados)`;
+      if(ms.done.length===q.pairs.length){STATE.answers[STATE.qIdx]='done';status.textContent='¡Todos los pares completados! ✔';vBtn.disabled=true;updateNav();}
+      renderQuestion();
+    }else{
+      status.className='match-status err';status.style.display='block';status.textContent='Esa combinación no es correcta. Intenta de nuevo.';ms.L=null;ms.R=null;
+    }
+  };
+  aa.appendChild(vBtn);aa.appendChild(status);
+}
+
+function renderFill(q){
+  const aa=document.getElementById('answer-area');
+  const row=document.createElement('div');row.className='fill-row';
+  const inp=document.createElement('input');inp.className='fill-input';inp.placeholder='Escribe tu respuesta...';inp.type='text';
+  if(STATE.fillDone[STATE.qIdx]!==undefined)inp.value=STATE.fillDone[STATE.qIdx];
+  const vBtn=document.createElement('button');vBtn.className='fill-verify-btn';vBtn.textContent='Verificar';
+  const status=document.createElement('div');status.className='fill-status';
+  row.appendChild(inp);row.appendChild(vBtn);aa.appendChild(row);aa.appendChild(status);
+  if(STATE.answers[STATE.qIdx]!==undefined){
+    const ok=q.accepts.some(a=>String(STATE.fillDone[STATE.qIdx]||'').toLowerCase().includes(a));
+    status.className='fill-status '+(ok?'ok':'err');status.style.display='block';
+    status.textContent=ok?'✔ Respuesta guardada':'✖ Guardada — revisa al final';
+    inp.disabled=true;vBtn.disabled=true;
+  }
+  vBtn.onclick=()=>{
+    const val=inp.value.trim().toLowerCase();STATE.fillDone[STATE.qIdx]=val;STATE.answers[STATE.qIdx]=val;
+    inp.disabled=true;vBtn.disabled=true;
+    const ok=q.accepts.some(a=>val===a||val.includes(a));
+    status.className='fill-status '+(ok?'ok':'err');status.style.display='block';
+    status.textContent=ok?'✔ Respuesta guardada':'✖ Guardada — revisa al final';
+    updateNav();
+  };
+}
+
+function updateNav(){
+  const pct=Math.round(Object.keys(STATE.answers).length/QUESTIONS.length*100);
+  const pb=document.getElementById('progress-bar');if(pb)pb.style.width=pct+'%';
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>{b.classList.toggle('answered',STATE.answers[i]!==undefined&&i!==STATE.qIdx);b.classList.toggle('current',i===STATE.qIdx);});
+}
+function prevQ(){if(STATE.qIdx>0){STATE.qIdx--;renderQuestion();}}
+function nextQ(){if(STATE.qIdx<QUESTIONS.length-1){STATE.qIdx++;renderQuestion();}}
+function buildNavGrid(){
+  const grid=document.getElementById('nav-grid');grid.innerHTML='';
+  QUESTIONS.forEach((_,i)=>{const b=document.createElement('button');b.className='nav-btn'+(i===0?' current':'');b.dataset.idx=i;b.textContent=i+1;b.onclick=()=>{STATE.qIdx=i;renderQuestion();};grid.appendChild(b);});
+}
+function openModal(){
+  const unanswered=QUESTIONS.length-Object.keys(STATE.answers).length;
+  const msg=document.getElementById('modal-msg');
+  msg.textContent=unanswered>0?`Tienes ${unanswered} pregunta(s) sin responder. Se contarán como incorrectas. ¿Deseas entregar?`:'Has respondido todas las preguntas. ¿Deseas entregar el simulacro?';
+  document.getElementById('modal-bg').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');}
+function confirmSubmit(){closeModal();clearInterval(STATE.timerID);QUESTIONS.forEach((_,i)=>{if(STATE.answers[i]===undefined)STATE.answers[i]=null;});showResults();showScreen('screen-results');}
+
+function showResults(){
+  let correct=0,wrong=0,skipped=0;
+  QUESTIONS.forEach((q,i)=>{
+    const ans=STATE.answers[i];
+    if(ans===undefined||ans===null){skipped++;return;}
+    let ok=false;
+    if(q.type==='multiple')ok=(ans===q.correct);
+    else if(q.type==='match')ok=(ans==='done');
+    else if(q.type==='fill')ok=q.accepts.some(a=>String(ans).toLowerCase().includes(a));
+    if(ok)correct++;else wrong++;
+  });
+  const total=QUESTIONS.length,pct=Math.round(correct/total*100);
+  const elapsed=STATE.startTime?Math.floor((Date.now()-STATE.startTime)/1000):0;
+  document.getElementById('res-score').textContent=correct;
+  document.getElementById('res-denom').textContent='/'+total;
+  document.getElementById('res-correct').textContent=correct;
+  document.getElementById('res-wrong').textContent=wrong;
+  document.getElementById('res-skipped').textContent=skipped;
+  document.getElementById('res-time').textContent=fmtTime(elapsed);
+  document.getElementById('score-ring').style.setProperty('--pct',pct+'%');
+  const msgs=[[90,'🏆 ¡Excelente! Dominas muy bien este tema.'],[70,'👍 Buen desempeño. Repasa los temas con errores.'],[50,'📚 Sigue practicando. Algunos conceptos necesitan refuerzo.'],[0,'💪 ¡No te rindas! Revisa el material y vuelve a intentarlo.']];
+  document.getElementById('result-msg').textContent=msgs.find(([t])=>pct>=t)[1];
+  buildReview();
+}
+function buildReview(){
+  const rev=document.getElementById('review-list');rev.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const ans=STATE.answers[i];let isOk=false,status='skipped';
+    if(ans!==undefined&&ans!==null){
+      if(q.type==='multiple')isOk=(ans===q.correct);
+      else if(q.type==='match')isOk=(ans==='done');
+      else if(q.type==='fill')isOk=q.accepts.some(a=>String(ans).toLowerCase().includes(a));
+      status=isOk?'correct':'wrong';
+    }
+    const item=document.createElement('div');item.className='rev-item';
+    const icon=status==='correct'?'✅':status==='wrong'?'❌':'⬜';
+    const label=status==='correct'?'Correcta':status==='wrong'?'Incorrecta':'Sin responder';
+    let ansText='Sin responder';
+    if(ans!==undefined&&ans!==null){
+      if(q.type==='multiple')ansText=`Elegiste: ${['A','B','C','D'][ans]}) ${q.opts[ans]}`;
+      else if(q.type==='match')ansText=isOk?'Todos los pares correctos ✔':'Pares incompletos';
+      else ansText=`Escribiste: "${ans}"`;
+    }
+    let correctText='';
+    if(!isOk){
+      if(q.type==='multiple')correctText=`<br><strong style="color:var(--right)">Correcta:</strong> ${['A','B','C','D'][q.correct]}) ${q.opts[q.correct]}`;
+      else if(q.type==='fill')correctText=`<br><strong style="color:var(--right)">Esperada:</strong> ${q.accepts[0]}`;
+    }
+    item.innerHTML=`<div class="rev-head ${status}"><span class="rev-icon">${icon}</span><span class="rev-num">Q${i+1}</span><strong style="font-size:.82rem;flex:1">${label}</strong></div><p class="rev-q">${q.text}</p><p class="rev-ans">${ansText}${correctText}</p>${q.exp?`<p class="rev-exp">${q.exp}</p>`:''}`;
+    rev.appendChild(item);
+  });
+}
+function goHome(){showScreen('screen-start');}
+</script>
+</body>
+</html>
